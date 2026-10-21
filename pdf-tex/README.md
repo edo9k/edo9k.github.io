@@ -4,7 +4,7 @@ This directory contains LaTeX source files for Eduardo França's CV in English (
 
 ## Requirements
 
-- Docker (to run a TeX Live container)
+- A container tool: Docker, Podman, nerdctl, or Finch (to run a TeX Live container)
 - No local TeX installation needed.
 
 ## Generating PDFs
@@ -15,18 +15,34 @@ Run the provided script `build.sh` to compile both CVs:
 ./build.sh
 ```
 
+The script automatically detects which container tool is available on your machine (checking `docker`, `podman`, `nerdctl`, and `finch` in order). You can also explicitly choose a container tool using the `CONTAINER_TOOL` environment variable:
+
+```bash
+CONTAINER_TOOL=podman ./build.sh
+```
+
 This will produce `cv_en.pdf` and `cv_pt.pdf` in the same directory.
 
-### Manual Docker Commands
+### Manual Container Commands
 
 If you prefer to run manually:
 
+**Using Docker:**
 ```bash
 # Compile English CV
 docker run --rm -v "$(pwd)":/data -w /data texlive/texlive xelatex cv_en.tex
 
 # Compile Portuguese CV
 docker run --rm -v "$(pwd)":/data -w /data texlive/texlive xelatex cv_pt.tex
+```
+
+**Using Podman:**
+```bash
+# Compile English CV
+podman run --rm -v "$(pwd)":/data:Z -w /data docker.io/texlive/texlive xelatex cv_en.tex
+
+# Compile Portuguese CV
+podman run --rm -v "$(pwd)":/data:Z -w /data docker.io/texlive/texlive xelatex cv_pt.tex
 ```
 
 Each command will produce a PDF file.
