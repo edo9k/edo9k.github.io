@@ -9,6 +9,7 @@
   var SUPPORTED = ['en', 'pt'];
   var root = document.documentElement;
   var switches = document.querySelectorAll('.langswitch__btn');
+  var pdfLink = document.getElementById('pdf-link');
 
   function normalize(value) {
     if (SUPPORTED.indexOf(value) !== -1) return value;
@@ -42,6 +43,10 @@
   function apply(lang, persist) {
     root.lang = lang;
 
+    if (pdfLink) {
+      pdfLink.href = lang === 'en' ? '/pdf-tex/cv_en.pdf' : '/pdf-tex/cv_pt.pdf';
+    }
+
     for (var i = 0; i < switches.length; i++) {
       switches[i].setAttribute('aria-pressed', switches[i].dataset.setLang === lang ? 'true' : 'false');
     }
@@ -63,14 +68,6 @@
   window.addEventListener('pageshow', function (e) {
     if (e.persisted) apply(preferred(), false);
   });
-
-  /* Print button */
-  var printBtn = document.getElementById('print-btn');
-  if (printBtn) {
-    printBtn.addEventListener('click', function () {
-      window.print();
-    });
-  }
 
   /* Highlight the nav link for the section currently in view. */
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.topnav a[href^="#"]'));
